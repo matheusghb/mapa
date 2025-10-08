@@ -1,5 +1,5 @@
 :root {
-    --cor1: #F9F5F0;
+    --cor1: #618659;
     --cor2: #F2EAD3;
     --cor3: #1c2e0f;
     --cor4: #344F1F;
@@ -14,7 +14,7 @@
 }
 
 body {
-    background-color: var(--cor1);
+    background-color: var(--cor2);
     display: flex;
     justify-content: center;
     overflow-x: hidden;
@@ -26,27 +26,26 @@ body {
     display: flex;
     justify-content: center;
     flex-direction: column;
+    width: 80vw;
 }
 
 .nav {
     display: flex;
     height: 10vh;
-    width: 80vw;
+    width: 100%;
     background-color: var(--cor4);
     justify-content: space-between;
     align-items: center;
-    padding: 1vh;
     color: white;
 }
 
 footer {
     display: flex;
     height: 6vh;
-    width: 80vw;
+    width: 100%;
     background-color: var(--cor4);
     justify-content: space-between;
     align-items: center;
-    padding: 1vh;
     color: white;
 }
 
@@ -91,16 +90,23 @@ footer {
     font-size: 500%;
 }
 
-.lat {
-    height: 100%;
-    width: 40%;
-    border-right: var(--bord) solid var(--cor4);
-}
-
 #main {
     height: 90vh;
     display: flex;
     align-items:center;
+    width: 100%
+}
+
+#lat {
+    height: 100%;
+    width: 40%;
+    border-right: var(--bord) solid var(--cor4);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--cor3);
+    color: white;
+    overflow: hidden;
+    justify-content: center;
 }
 
 #map {
@@ -120,4 +126,144 @@ footer {
     text-align: center;
     max-width: 100%;
     font-size: 100%;
+}
+
+#h {
+    border: var(--bord) solid var(--cor4);
+    margin: 1vw;
+    padding: 0.5vw;
+    border-radius: 20px;
+    height: 100%;
+    width: 85%;
+    background-color: var(--cor1);
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: space-around;
+}
+
+#nbt {
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 2vw;
+    margin-left: auto
+}
+
+#home {
+    width: 100%;
+    text-align: center;
+    background-color: var(--cor3);
+    height: 100%;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#home * {
+    margin: 1vh;
+    max-width: 80%;
+}
+
+#home img {
+    border-radius: 40px;
+    width: 100%;
+    height: 30%;
+    object-fit: cover;
+}
+
+#img {
+    border: 0.5vw solid var(--cor3);
+    border-radius: 20px;
+    height: 30%;
+    width: 90%;
+    object-fit: cover;
+}
+
+#ico_col {
+    width: 90%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1vw; 
+    align-items: stretch;
+    margin-top: 2vw;
+    margin-bottom: 2vw;
+}
+
+#ico_col div {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1vw;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 0.5vw 1vw;
+    height: auto;
+    width: 100%;
+}
+
+#ico_col div img {
+    object-fit: contain;
+    width: 3vw;
+    height: 3vw;
+    margin-right: 1vw;
+}
+
+#ico_col div h1 {
+    font-size: 2vw;
+    margin: 0;
+    text-align: left;
+    font-weight: 600;
+}
+
+#guia {
+    background-color: var(--cor3);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+#guia * {
+    margin: 10px
+}
+
+#brow {
+    display: flex;
+    flex-direction: row;
+    gap: 1vw;
+    width: 90%;
+    justify-content: center;
+}
+
+#brow button {
+    flex: 1;
+    width: 90%;
+    height: 3vw;
+    font-size: 1.2vw;
+    cursor: pointer;
+}
+
+#conteudos-guia {
+    display: flex;
+    flex-direction: column;
+    gap: 1vw;
+}
+
+.conteudo-guia {
+    display: none;
+    background: #fff;
+    color: #222;
+    padding: 1vw;
+    border-radius: 8px;
+    font-size: 1.1vw;
 }

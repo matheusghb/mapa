@@ -50,12 +50,36 @@
 <script>
 c = document.getElementById("main");
 const divh = document.createElement("div");
-divh.style.textAlign = "center"
-divh.innerText = "ougghg"
-divh.style.backgroundColor = "#1c2e0f"
-divh.style.height = "100%"
-divh.style.width = "100%"
-divh.style.color = "white"
+const ico_column = document.createElement("div")
+const ic = document.createElement("div")
+const ic2 = document.createElement("div")
+const ic3 = document.createElement("div")
+const i1 = document.createElement("img")
+const i2 = document.createElement("img")
+const i3 = document.createElement("img")
+const t1 = document.createElement("h1")
+const t2 = document.createElement("h1")
+const t3 = document.createElement("h1")
+divh.id = "home"
+const h = document.createElement("h1");
+h.innerText = "BOAS VINDAS AO BLOOMIT"
+const img = document.createElement("img")
+img.src = "https://renovaera.com.br/wp-content/uploads/2024/05/Reciclagem.png"
+ico_column.id = "ico_col"
+ic.id = "ic"
+ic2.id = "ic"
+ic3.id = "ic"
+i1.src = "https://cdn-icons-png.flaticon.com/512/861/861106.png"
+i2.src = "https://cdn-icons-png.flaticon.com/512/2820/2820630.png"
+i3.src = "https://cdn-icons-png.flaticon.com/512/11283/11283569.png"
+t1.innerText = "AUMENTE SUSTENTABILIDADE"
+t2.innerText = "DENTRO DE SUA CASA"
+t3.innerText = "SEM CUSTO"
+ico_column.append(ic,ic2,ic3)
+ic.append(i1,t1)
+ic2.append(i2,t2)
+ic3.append(i3,t3)
+divh.append(h,img,ico_column)
 c.replaceChild(divh,c.childNodes[0])
 function home() {
     if (c.hasChildNodes()) {
@@ -68,17 +92,8 @@ function mapa() {
     const lat = document.createElement("div");
     const map = document.createElement("div");
 
-    lat.style.height = "100%";
-    lat.style.width = "40%";
-    lat.style.borderRight = "0.8vw solid #344F1f"
     lat.id = "lat"
-    lat.style.display = "flex"
-    lat.style.flexDirection = "column"
-    lat.style.backgroundColor = "#1c2e0f"
-    lat.style.color = "white"
 
-    map.style.backgroundColor = "#344F1F"
-    map.style.flex = 1
     map.id = "map"
 
     div.style.display = "flex"
@@ -89,14 +104,6 @@ function mapa() {
     div.append(lat,map)
     c.replaceChild(div,c.childNodes[0])
     l = document.getElementById("lat")
-    function crinbtn() {
-        const nbtn = document.createElement("button")
-        nbtn.style.all = "none"
-        nbtn.innerText = "<"
-        nbtn.onclick = ndnv
-        const b = document.getElementById("h")
-        b.appendChild(nbtn)
-    }
 
         const mapa = L.map('map').setView([-7.931725, -34.896854], 16);
 
@@ -109,7 +116,13 @@ function mapa() {
     }
 
     const n = document.createElement("div")
-    n.innerText = "labubu 2"
+    n.style.display = "flex"
+    n.style.alignItems = "center"
+    n.style.justifyContent = "center"
+    n.style.textAlign = "center"
+    const h = document.createElement("h1")
+    h.innerText = "Clique em um dos ícones próximos de você."
+    n.append(h)
     if (l.hasChildNodes()) {
         l.replaceChild(n, l.childNodes[0])
     } else {
@@ -124,41 +137,85 @@ function mapa() {
         }    
     }
 
+    function info(titulo_t,valor_t,hora1,hora2,hora3,hora4) {
+        const t = document.createElement("table")
+        const tip = t.insertRow(0)
+        const hor = t.insertRow(1)
+        const hor2 = t.insertRow(2)
+        const nt = tip.insertCell(0)
+        const vt = tip.insertCell(1)
+        const h1 = hor.insertCell(0)
+        const h2 = hor.insertCell(1)
+        const h3 = hor2.insertCell(0)
+        const h4 = hor2.insertCell(1)
+        nt.innerText = titulo_t
+        vt.innerText = valor_t
+        h1.innerText = hora1
+        h2.innerText = hora2
+        h3.innerText = hora3
+        h4.innerText = hora4
+        t.id = "table"
+        return t
+    }
+
     function mclick(e) {
         const h = document.createElement("div")
-        h.innerText = "oie"
+        const h1 = document.createElement("h1")
+        const img = document.createElement("img")
         h.id="h"
-        
+        const nbtn = document.createElement("button")
+        nbtn.innerText = "<"
+        nbtn.onclick = ndnv
+        nbtn.id = "nbt"
+        h1.innerText = "RUA ADEMAR VIEIRA"
+        img.src = "https://p2.trrsf.com/image/fget/cf/500/0/images.terra.com/2023/08/15/coleta-seletiva-u82w0m5drbjt.jpg"
+        img.id = "img"
+        h.append(h1,img,info("tipo:","material orgânico","08:00","14:00","18:00","22:00"),nbtn)
         if (l.hasChildNodes()) {
             l.replaceChild(h, l.childNodes[0])
         } else {
             l.appendChild(h)
         }
-        crinbtn()
     }
 
     function mmclick(e) {
         const h = document.createElement("div")
-        h.innerText = "labubu"
+        const h1 = document.createElement("h1")
+        const img = document.createElement("img")
         h.id="h"
+        const nbtn = document.createElement("button")
+        nbtn.innerText = "<"
+        nbtn.onclick = ndnv
+        nbtn.id = "nbt"
+        h1.innerText = "RUA 123 ESTRADA"
+        img.src = "https://images.adsttc.com/media/images/603e/8736/f91c/817e/b300/00b2/large_jpg/Ruhm_(1).jpg?1614710544"
+        img.id = "img"
+        h.append(h1,img,info("tipo:","eletronicos","08:00","14:00","18:00","22:00"),nbtn)
         if (l.hasChildNodes()) {
             l.replaceChild(h, l.childNodes[0])
         } else {
             l.appendChild(h)
         }
-        crinbtn()
     }
 
     function mmmclick(e) {
         const h = document.createElement("div")
-        h.innerText = "la"
+        const h1 = document.createElement("h1")
+        const img = document.createElement("img")
         h.id="h"
+        const nbtn = document.createElement("button")
+        nbtn.innerText = "<"
+        nbtn.onclick = ndnv
+        nbtn.id = "nbt"
+        h1.innerText = "RUA CARLINHOS MAIA"
+        img.src = "https://www.cisbra.eco.br/sites/default/files/noticias/pev-ponto-socorro.jpg"
+        img.id = "img"
+        h.append(h1,img,info("tipo:","material geral","08:00","14:00","18:00","22:00"),nbtn)
         if (l.hasChildNodes()) {
             l.replaceChild(h, l.childNodes[0])
         } else {
             l.appendChild(h)
         }
-        crinbtn()
     }
 
     var colr = L.Icon.extend({
@@ -185,13 +242,60 @@ function mapa() {
 
 function guia() {
     const divg = document.createElement("div");
-    divg.innerText = "oie"
-    divg.style.backgroundColor = "#1c2e0f"
-    divg.style.height = "100%"
-    divg.style.color = "white"
-    divg.style.width = "100%"
-    c.replaceChild(divg,c.childNodes[0])
-}
+    divg.id = "guia";
 
+    // Linha dos botões
+    const btnr = document.createElement("div");
+    btnr.id = "brow";
+    btnr.style.display = "flex";
+    btnr.style.flexDirection = "row";
+    btnr.style.gap = "1vw";
+    btnr.style.marginBottom = "2vw";
+
+    // Linha dos conteúdos
+    const conteudos = document.createElement("div");
+    conteudos.id = "conteudos-guia";
+    conteudos.style.display = "flex";
+    conteudos.style.flexDirection = "column";
+    conteudos.style.gap = "1vw";
+    conteudos.style.width = "100%";
+
+    // Dados dos botões/conteúdos
+    const textos = [
+        {botao: "MATERIAL ORGANICO", conteudo: "Raspas de frutas, cascas de ovos e outros alimentos e até alimentos apodrecidos que teriam sido jogados fora oiginalmente. Nesse sistema, eles normalmente vão para compostagem."},
+        {botao: "MATERIAL GERAL", conteudo: "Dejetos de plástico, papel e outros materiais comuns que se encontrariam no lixo, até como madeira ou cimento que não teriam onde ficar. Costumam ser triturados para que a materia prima seja reutilizada."},
+        {botao: "ELETRONICOS", conteudo: "Dejetos de natureza eletrónica, como celulares ou eletrodomesticos, que possuem metais pesados e outros materiais que não devem ser reciclados da mesma forma que os comuns."}
+    ];
+
+    // Criação dos botões e conteúdos
+    textos.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "b";
+        btn.innerText = item.botao;
+        btn.style.flex = "1";
+
+        const conteudo = document.createElement("div");
+        conteudo.className = "conteudo-guia";
+        conteudo.innerText = item.conteudo;
+        conteudo.style.display = "none";
+        conteudo.style.background = "#fff";
+        conteudo.style.color = "#222";
+        conteudo.style.padding = "1vw";
+        conteudo.style.borderRadius = "8px";
+
+        btn.addEventListener("click", function() {
+            // Esconde todos os conteúdos
+            conteudos.querySelectorAll(".conteudo-guia").forEach(div => div.style.display = "none");
+            // Mostra só o conteúdo correspondente
+            conteudo.style.display = "block";
+        });
+
+        btnr.appendChild(btn);
+        conteudos.appendChild(conteudo);
+    });
+
+    divg.append(btnr, conteudos);
+    c.replaceChild(divg, c.childNodes[0]);
+}
 </script>
 </html>
