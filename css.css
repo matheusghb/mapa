@@ -1,0 +1,123 @@
+:root {
+    --cor1: #F9F5F0;
+    --cor2: #F2EAD3;
+    --cor3: #1c2e0f;
+    --cor4: #344F1F;
+    --bord: 0.8vw;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    transition: 0.1 ease-in;
+}
+
+body {
+    background-color: var(--cor1);
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.center {
+    border-left: var(--bord) solid var(--cor4);
+    border-right: var(--bord) solid var(--cor4);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.nav {
+    display: flex;
+    height: 10vh;
+    width: 80vw;
+    background-color: var(--cor4);
+    justify-content: space-between;
+    align-items: center;
+    padding: 1vh;
+    color: white;
+}
+
+footer {
+    display: flex;
+    height: 6vh;
+    width: 80vw;
+    background-color: var(--cor4);
+    justify-content: space-between;
+    align-items: center;
+    padding: 1vh;
+    color: white;
+}
+
+.icon {
+    cursor:default;
+    width: 25%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5vw;
+}
+
+.icon div {
+    font-size: 250%;
+    margin: auto;
+}
+
+.btn-row {
+    font-size: 50%;
+    width: 30%;
+    height: 100%;
+    display: flex;
+}
+
+.btn {
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+}
+
+.btn div {
+    flex: 1;
+    font-size: 400%;
+    margin: .2vw;
+}
+
+.btn div:hover {
+    transition: 0.1s ease-in;
+    font-size: 500%;
+}
+
+.lat {
+    height: 100%;
+    width: 40%;
+    border-right: var(--bord) solid var(--cor4);
+}
+
+#main {
+    height: 90vh;
+    display: flex;
+    align-items:center;
+}
+
+#map {
+    background-color: var(--cor4);
+    height: 100%;
+    max-width: 100%;
+    flex: 1;
+}
+
+.leaflet-popup-content {
+    max-width: 7vw;
+    overflow: auto;
+    padding: 5px;
+}
+
+.leaflet-popup-content * {
+    text-align: center;
+    max-width: 100%;
+    font-size: 100%;
+}
